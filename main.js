@@ -9,7 +9,6 @@ const tower = require("structure.tower");
 module.exports.loop = function () {
 	//console.log("<-----| Tick [" + Game.time + "] |----->");
 	// Memory Cleanup
-	console.log("Clearing Memory");
 	memory.clear();
 
 	// Setup Map
@@ -18,16 +17,13 @@ module.exports.loop = function () {
 	}
 
 	// Check for remotes
-	console.log("Checking for remotes");
 	remote.update_remote_list();
 
 	// Creep Control
-	console.log("Running Creep control");
 	creep.main();
 
 	// Loop Through Rooms
 	for (let room_name in Game.rooms) {
-		console.log("Processing [" + room_name + "]");
 		let room = Game.rooms[room_name];
 
 		// Skip rooms we don't have colonies in
@@ -37,26 +33,21 @@ module.exports.loop = function () {
 		}
 
 		// Setup Room Memory
-		console.log("\tMemory setup");
 		memory.set_up(room);
 
 		// Check for missing Spawns
-		console.log("\tChecking for missing spawns");
 		if (spawn_count < room.memory.spawns.length) {
 			// Try to rebuild missing Spawns
 			builder.create_construction_sites(room, "spawns", STRUCTURE_SPAWN);
 		}
 
 		// Tower Control
-		console.log("\tTower control");
 		tower.fire(room);
 
 		// Spawn Control
-		console.log("\tSpawn control");
 		spawn.main(room);
 
 		// Link Control
-		console.log("\tLink control");
 		let link_coords = [];
 		room.memory.links.forEach(function (link_coord) {
 			link_coords.push(link_coord);
@@ -91,7 +82,6 @@ module.exports.loop = function () {
 		//creep.active_defence_check(room);
 
 		// Construction
-		console.log("\tConstruction");
 		builder.place_towers(room);
 		builder.place_walls(room);
 		builder.place_storage(room);
