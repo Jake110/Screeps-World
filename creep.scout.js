@@ -40,9 +40,7 @@ function get_route(room_start, room_end, avoid_list, blocked = null) {
 			return 1;
 		},
 	});
-	console.log("Route found: " + route);
 	if (route == -2) {
-		console.log("\tReturning null instead");
 		return null;
 	}
 	return route;
@@ -171,7 +169,6 @@ module.exports = {
 			console.log(creep.memory.route.length);
 			console.log(creep.memory.route[creep.memory.route.length - 1]);
 		}
-		console.log("Route for [" + creep.name + "] is: " + creep.memory.route);
 		if (!creep.memory.route) {
 			new_route = true;
 		} else if (creep.memory.route.length == 0) {
