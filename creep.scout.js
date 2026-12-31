@@ -40,7 +40,9 @@ function get_route(room_start, room_end, avoid_list, blocked = null) {
 			return 1;
 		},
 	});
+	console.log("Route found: " + route);
 	if (route == -2) {
+		console.log("\tReturning null instead");
 		return null;
 	}
 	return route;
