@@ -21,7 +21,7 @@ function get_direction(exit) {
 }
 
 function get_route(room_start, room_end, avoid_list, blocked = null) {
-	return Game.map.findRoute(room_start, room_end, {
+	route = Game.map.findRoute(room_start, room_end, {
 		routeCallback(room_name, from_room_name) {
 			if (avoid_list.indexOf(room_name) != -1) {
 				// avoid this room
@@ -40,6 +40,10 @@ function get_route(room_start, room_end, avoid_list, blocked = null) {
 			return 1;
 		},
 	});
+	if (route == -2) {
+		return null;
+	}
+	return route;
 }
 
 module.exports = {
@@ -165,7 +169,6 @@ module.exports = {
 			console.log(creep.memory.route.length);
 			console.log(creep.memory.route[creep.memory.route.length - 1]);
 		}
-		console.log("Route for [" + creep.name + "] is: " + creep.memory.route);
 		if (!creep.memory.route) {
 			new_route = true;
 		} else if (creep.memory.route.length == 0) {
