@@ -9,6 +9,7 @@ const tower = require("structure.tower");
 module.exports.loop = function () {
 	//console.log("<-----| Tick [" + Game.time + "] |----->");
 	// Memory Cleanup
+	console.log("Clearing Memory")
 	memory.clear();
 
 	// Setup Map
@@ -17,9 +18,11 @@ module.exports.loop = function () {
 	}
 
 	// Check for remotes
+	console.log("Checking for remotes")
 	remote.update_remote_list()
 	
 	// Creep Control
+	console.log("Running Creep control")
 	creep.main();
 
 	// Loop Through Rooms
