@@ -30,20 +30,22 @@ module.exports.loop = function () {
 		console.log("Processing [" + room_name + "]");
 		let room = Game.rooms[room_name];
 
+		// Skip rooms we don't have colonies in
 		let spawn_count = room.find(FIND_MY_SPAWNS).length;
 		if (!room.memory.core && spawn_count == 0) {
-			// Skip rooms we don't have colonies in
 			continue;
-		}
-		console.log("\tChecking for missing spawns");
-		if (spawn_count < room.memory.spawns.length) {
-			// Try to rebuild missing Spawns
-			builder.create_construction_sites(room, "spawns", STRUCTURE_SPAWN);
 		}
 
 		// Setup Room Memory
 		console.log("\tMemory setup");
 		memory.set_up(room);
+
+		// Check for missing Spawns
+		console.log("\tChecking for missing spawns");
+		if (spawn_count < room.memory.spawns.length) {
+			// Try to rebuild missing Spawns
+			builder.create_construction_sites(room, "spawns", STRUCTURE_SPAWN);
+		}
 
 		// Tower Control
 		console.log("\tTower control");
