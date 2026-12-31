@@ -302,6 +302,8 @@ module.exports = {
 									spawn_coord +
 									"]",
 							);
+							console.log("Old Build: " + creep_body.join("-"));
+							console.log("New Build: " + spawn_body.join("-"));
 							creep.memory.recycle = spawn_coord;
 							if (role == "harvester") {
 								harvester.reset_target(creep);
