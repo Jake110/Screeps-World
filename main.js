@@ -31,7 +31,7 @@ module.exports.loop = function () {
 		let room = Game.rooms[room_name];
 
 		let spawn_count = room.find(FIND_MY_SPAWNS).length;
-		if (!room.memory.core && spawn_count > 0) {
+		if (!room.memory.core && spawn_count == 0) {
 			// Skip rooms we don't have colonies in
 			continue;
 		}
