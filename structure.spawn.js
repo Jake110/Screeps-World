@@ -352,7 +352,7 @@ module.exports = {
 					);
 				}
 				if (_spawn) {
-					console.log("\tAt spawn [" + _spawn.pos + "]");
+					console.log("\tAt spawn " + _spawn.pos);
 					if (creep.room == _spawn.room) {
 						let result = null;
 						if (mode == "recycle") {
