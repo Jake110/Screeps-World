@@ -286,13 +286,6 @@ module.exports = {
 							creep_body.join("-") != spawn_body.join("-") &&
 							spawn_body.length >= creep_body.length
 						) {
-							console.log(
-								room.name +
-									" - Recycling " +
-									role +
-									": " +
-									creep.name,
-							);
 							let spawn_coord = spawn_util.get_spawn_coord(
 								spawn.room,
 								null,
@@ -302,7 +295,7 @@ module.exports = {
 							);
 							console.log(
 								"Recycling obsolete [" +
-									role.name +
+									role +
 									"] creep [" +
 									creep.name +
 									"] at [" +
@@ -348,7 +341,7 @@ module.exports = {
 				if (creep.memory.recycle) {
 					mode = "recycle";
 				}
-				console.log("["+mode+"] Creep ["+creep.name+"]")
+				console.log("[" + mode + "] Creep [" + creep.name + "]");
 				let _spawn = saved_spawn(creep, mode);
 				if (!_spawn || _spawn.spawning) {
 					_spawn = spawn_util.get_spawn(
@@ -359,7 +352,7 @@ module.exports = {
 					);
 				}
 				if (_spawn) {
-					console.log("\tAt spawn ["+_spawn.pos+"]")
+					console.log("\tAt spawn [" + _spawn.pos + "]");
 					if (creep.room == _spawn.room) {
 						let result = null;
 						if (mode == "recycle") {
